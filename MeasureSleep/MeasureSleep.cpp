@@ -73,6 +73,11 @@ int main(int argc, char** argv) {
         return 1;
     }
 
+    if (!SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_TIME_CRITICAL)) {
+        std::cerr << "SetThreadPriority failed\n";
+        return 1;
+    }
+
     for (int i = 1;; i++) {
         // get current resolution
         if (NtQueryTimerResolution(&minimum_resolution, &maximum_resolution, &current_resolution) != 0) {
